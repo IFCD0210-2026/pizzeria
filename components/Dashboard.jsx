@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Menu from "./Menu";
 import Resumen from "./Resumen";
 
@@ -31,7 +31,6 @@ export default function Dashboard() {
             cantidad: 0
         },
     ])
-    useEffect(() => console.log(ingredientes), [ingredientes])
     return (
         <main className="flex w-full bg-emerald-400 min-h-screen">
             <Menu ingredientes={ingredientes} setIngredientes={setIngredientes} />

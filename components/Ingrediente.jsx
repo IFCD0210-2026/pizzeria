@@ -9,11 +9,21 @@ export default function Ingrediente({ ingrediente, ingredientes, setIngredientes
         const ingredientesEditados = ingredientes.map(i => i.id == ingrediente.id ? ingredienteEditado : i)
         setIngredientes(ingredientesEditados)
     }
+    const restarIngrediente = () => {
+        let ingredienteEditado = {
+            id: ingrediente.id,
+            nombre: ingrediente.nombre,
+            cantidad: ingrediente.cantidad < 1 ? 0 : ingrediente.cantidad - 1
+        }
+
+        const ingredientesEditados = ingredientes.map(i => i.id == ingrediente.id ? ingredienteEditado : i)
+        setIngredientes(ingredientesEditados)
+    }
     return (
-        <li className="flex items-center gap-4 bg-white rounded w-1/2 justify-between">
+        <li className="flex items-center gap-4 bg-white rounded w-1/2 justify-between p-2">
             <button
                 className="bg-red-400 py-1 px-2 rounded hover:bg-red-500 active:bg-red-600"
-            // onClick={restarIngrediente}
+            onClick={restarIngrediente}
             >
                 - 1
             </button>

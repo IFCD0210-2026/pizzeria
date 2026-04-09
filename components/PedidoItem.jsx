@@ -1,5 +1,5 @@
-export default function PedidoItem() {
+export default function PedidoItem({ ingrediente }) {
     return (
-        <li>Tomate x 2</li>
+        <li>{ingrediente.nombre} x {ingrediente.cantidad}</li>
     )
 }
